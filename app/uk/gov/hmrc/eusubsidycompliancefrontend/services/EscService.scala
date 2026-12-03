@@ -227,7 +227,7 @@ class EscService @Inject() (
       .createSubsidy(subsidyUpdate)
       .flatMap { response =>
         for {
-          ref <- handleResponse[UndertakingRef](response, "add member").toFuture
+          ref <- handleResponse[UndertakingRef](response, "create subsidy").toFuture
           _ <- undertakingCache.deleteUndertakingSubsidies(ref)
           _ <- undertakingCache.deleteUndertaking(ref)
         } yield ref
