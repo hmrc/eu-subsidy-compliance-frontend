@@ -107,8 +107,9 @@ class ClaimCheckAnswersController @Inject() (
           _ <- validateSubsidyJourneyFieldsPopulated(journey).toContext
           ref <- undertaking.reference.toContext
           currentDate = timeProvider.today
+          claimEoriNotInUndertaking = journey.getClaimEori.exists(e => !undertaking.hasEORI(e))
+          _ <- handleAddBusinessRequest(journey.getAddBusiness && claimEoriNotInUndertaking, journey.getClaimEori)
           _ <- escService.createSubsidy(SubsidyController.toSubsidyUpdate(journey, ref, currentDate)).toContext
-          _ <- handleAddBusinessRequest(journey.getAddBusiness, journey.getClaimEori)
           _ = auditService.sendEvent[NonCustomsSubsidyAdded](
             AuditEvent.NonCustomsSubsidyAdded(request.authorityId, eori, ref, journey, currentDate)
           )
