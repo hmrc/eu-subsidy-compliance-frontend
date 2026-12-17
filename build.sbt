@@ -20,6 +20,11 @@ lazy val microservice = Project(appName, file("."))
   .disablePlugins(JUnitXmlReportPlugin) // Required to prevent https://github.com/scalatest/scalatest/issues/1427
   .settings(
     libraryDependencies ++= AppDependencies.compile ++ AppDependencies.test,
+    excludeDependencies ++= Seq(
+      ExclusionRule("com.rabbitmq", "amqp-client"),
+      ExclusionRule("io.netty", "netty-codec-base"),
+      ExclusionRule("io.netty", "netty-handler")
+    ),
     Assets / pipelineStages := Seq(gzip),
     scalacOptions += "-Wconf:src=routes/.*:s",
     scalacOptions += "-Wconf:src=target/.*:s"
